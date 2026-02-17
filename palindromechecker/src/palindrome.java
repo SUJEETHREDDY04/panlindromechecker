@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
-public class palindrome{
+public class palindrome {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -9,14 +10,16 @@ public class palindrome{
 
         String reversed = "";
 
+        // Reverse string using for loop
         for (int i = original.length() - 1; i >= 0; i--) {
-            reversed += original.charAt(i);
+            reversed = reversed + original.charAt(i);  // String concatenation
         }
 
+        // Compare original and reversed string
         if (original.equals(reversed)) {
-            System.out.println("It is a palindrome.");
+            System.out.println("Result: The string is a Palindrome.");
         } else {
-            System.out.println("It is not a palindrome.");
+            System.out.println("Result: The string is NOT a Palindrome.");
         }
 
         sc.close();
