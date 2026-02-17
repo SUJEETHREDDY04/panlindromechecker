@@ -1,35 +1,34 @@
-import java.util.Scanner;
-import java.util.Stack;
+import java.util.*;
 
 public class palindrome {
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a string: ");
-        String input = sc.nextLine();
-
+    public static boolean isPalindrome(String str) {
+        Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
-        // Push all characters onto stack
-        for (int i = 0; i < input.length(); i++) {
-            stack.push(input.charAt(i));
+        for (char c : str.toCharArray()) {
+            if (Character.isLetterOrDigit(c)) {
+                c = Character.toLowerCase(c);
+                queue.add(c);
+                stack.push(c);
+            }
         }
 
-        String reversed = "";
-
-        // Pop characters to build reversed string
-        while (!stack.isEmpty()) {
-            reversed = reversed + stack.pop();
+        while (!queue.isEmpty()) {
+            if (!queue.poll().equals(stack.pop())) {
+                return false;
+            }
         }
 
-        // Compare original and reversed
-        if (input.equals(reversed)) {
-            System.out.println("Result: The string is a Palindrome.");
+        return true;
+    }
+
+    public static void main(String[] args) {
+        String input = "Madam";
+        if (isPalindrome(input)) {
+            System.out.println("Palindrome");
         } else {
-            System.out.println("Result: The string is NOT a Palindrome.");
+            System.out.println("Not a Palindrome");
         }
-
-        sc.close();
     }
 }
