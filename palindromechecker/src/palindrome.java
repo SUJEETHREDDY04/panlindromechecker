@@ -1,32 +1,64 @@
-import java.util.*;
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
 
 public class palindrome {
 
-    public static boolean isPalindrome(String str) {
-        Deque<Character> deque = new LinkedList<>();
+    public static boolean isPalindrome(Node head) {
+        if (head == null || head.next == null)
+            return true;
 
-        for (char c : str.toCharArray()) {
-            if (Character.isLetterOrDigit(c)) {
-                deque.addLast(Character.toLowerCase(c));
-            }
+        Node slow = head;
+        Node fast = head;
+
+        // Step 1: Find middle
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
         }
 
-        while (deque.size() > 1) {
-            if (!deque.removeFirst().equals(deque.removeLast())) {
+        // Step 2: Reverse second half
+        Node prev = null;
+        Node current = slow;
+        while (current != null) {
+            Node next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+
+        // Step 3: Compare both halves
+        Node firstHalf = head;
+        Node secondHalf = prev;
+
+        while (secondHalf != null) {
+            if (firstHalf.data != secondHalf.data)
                 return false;
-            }
+
+            firstHalf = firstHalf.next;
+            secondHalf = secondHalf.next;
         }
 
         return true;
     }
 
     public static void main(String[] args) {
-        String input = "A man, a plan, a canal, Panama";
 
-        if (isPalindrome(input)) {
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(2);
+        head.next.next.next.next = new Node(1);
+
+        if (isPalindrome(head))
             System.out.println("Palindrome");
-        } else {
+        else
             System.out.println("Not a Palindrome");
-        }
     }
 }
