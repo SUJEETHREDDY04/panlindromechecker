@@ -3,19 +3,16 @@ import java.util.*;
 public class palindrome {
 
     public static boolean isPalindrome(String str) {
-        Queue<Character> queue = new LinkedList<>();
-        Stack<Character> stack = new Stack<>();
+        Deque<Character> deque = new LinkedList<>();
 
         for (char c : str.toCharArray()) {
             if (Character.isLetterOrDigit(c)) {
-                c = Character.toLowerCase(c);
-                queue.add(c);
-                stack.push(c);
+                deque.addLast(Character.toLowerCase(c));
             }
         }
 
-        while (!queue.isEmpty()) {
-            if (!queue.poll().equals(stack.pop())) {
+        while (deque.size() > 1) {
+            if (!deque.removeFirst().equals(deque.removeLast())) {
                 return false;
             }
         }
@@ -24,7 +21,8 @@ public class palindrome {
     }
 
     public static void main(String[] args) {
-        String input = "Madam";
+        String input = "A man, a plan, a canal, Panama";
+
         if (isPalindrome(input)) {
             System.out.println("Palindrome");
         } else {
